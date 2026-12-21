@@ -1,0 +1,10 @@
+#include <stdio.h>
+
+typedef struct {
+    char **items;
+    size_t count;
+    size_t capacity;
+} StringList;
+
+int list_add(StringList *, const char *);
+int cleanup_list(StringList *);
