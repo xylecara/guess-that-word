@@ -1,8 +1,7 @@
-#ifndef UTILS_H
-#define UTILS_H
+#ifndef GTW_INCLUDE_UTILS_H
+#define GTW_INCLUDE_UTILS_H
 
 #include <stddef.h>
-#include <stdio.h>
 
 typedef struct {
     char **items;
