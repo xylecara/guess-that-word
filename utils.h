@@ -1,3 +1,7 @@
+#ifndef UTILS_H
+#define UTILS_H
+
+#include <stddef.h>
 #include <stdio.h>
 
 typedef struct {
@@ -8,3 +12,6 @@ typedef struct {
 
 int list_add(StringList *, const char *);
 int cleanup_list(StringList *);
+int init(char *, StringList *);
+
+#endif

@@ -1,6 +1,7 @@
 award
 grand
-fleet
-slant
+print
+loops
 noble
 swing
+jammy
