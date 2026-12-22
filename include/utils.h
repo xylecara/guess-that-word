@@ -12,5 +12,6 @@ typedef struct {
 int list_add(StringList *, const char *);
 int cleanup_list(StringList *);
 int init(char *, StringList *);
+int game(StringList);
 
 #endif
