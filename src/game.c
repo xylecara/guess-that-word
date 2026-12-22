@@ -18,6 +18,7 @@ int game(StringList words) {
     int err, running = 1;
 
     while(running) {
+        printf("\033[2J\033[H");
         printf("Welcome to Guess That Word! \nMenu options[p - play, h - help, q - quit]\n> ");
         err = scanf(" %c", &input);
         if (err == EOF) {
@@ -31,12 +32,18 @@ int game(StringList words) {
         
         switch (input) {
         case 'p':
-            printf("Under constrution... comeback later.\n");
+            printf("\033[2J\033[H");
+            printf("Under constrution... comeback later.\n> ");
+            err = scanf(" %c", &input);
+            if (err == 1) {
+                flush_stdin();
+            }
             break;
 
         case 'h':
+            printf("\033[2J\033[H");
             printf(
-            "                  --- Mechanics ---\n"
+            "                        --- Mechanics ---\n"
             "The game is pretty simple, you have 5 attempts to guess a word\n"
             "chosen from the words.txt file(you can add your own words there too!)\n"
             "you lose when you run out of attempts [input any text to exit the instructions]\n"
@@ -50,6 +57,15 @@ int game(StringList words) {
 
         case 'q':
             running = 0;
+            break;
+
+        default:
+            printf("\033[2J\033[H");
+            printf("Unknown command\n> ");
+            err = scanf(" %c", &input);
+            if (err == 1) {
+                flush_stdin();
+            }
             break;
         }
 
