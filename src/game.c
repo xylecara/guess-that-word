@@ -1,5 +1,7 @@
 #include "utils.h"
+#include <stdlib.h>
 #include <stdio.h>
+#include <string.h>
 
 // Flushes the input so that you can use 
 // scanf more properly like in the 'h' case
@@ -8,6 +10,61 @@ static void flush_stdin(void) {
     int ch;
     while ((ch = getchar()) != '\n' && ch != EOF) {
     }
+}
+
+// Trims new lines because the text file brings \ns in the
+// string and makes the game completely unplayable.
+static void new_line_trimmer(char *untrimmed, char *trimmed) {
+    for (int i = 0; i < strlen(untrimmed); i++) {
+        if (untrimmed[i] != '\n') {
+            trimmed[i] = untrimmed[i];
+        } else {
+            trimmed[i] = '\0';
+            break;
+        }
+    }
+}
+
+int play_game(StringList words) {
+    int word_idx, playing = 1, round_active = 1;
+    int attempts = 0;
+    char *untrimmed_answer, trimmed_answer[1025], player_answer[1025];
+
+    while (playing) {
+        word_idx = rand() % words.count + 1;
+        untrimmed_answer = words.items[word_idx];
+        new_line_trimmer(untrimmed_answer, trimmed_answer);
+
+        printf("\033[2J\033[H");
+        printf("Guess That Word!\n> ");
+        while (round_active) {
+            if (attempts >= 5) {
+                printf("No more attempts left, you lost\n");
+                round_active = 0;
+                break;
+            }
+        
+            if (scanf("%1024s", player_answer) != 1) {
+                return -1;
+            }
+        
+            if (strcmp(player_answer, trimmed_answer) == 0) {
+                printf("Correct! you won\n");
+                round_active = 0;
+                break;
+            }
+
+            printf("\033[2J\033[H");
+            printf("Incorrect try again\n> ");
+            attempts++;
+        }
+
+        playing = 0;
+        break;
+    }
+
+    printf("Welcome to Guess That Word! \nMenu options[p - play, h - help, q - quit]\n> ");
+    return 0;
 }
 
 // This is where all game loop logic will run
@@ -32,8 +89,10 @@ int game(StringList words) {
         
         switch (input) {
         case 'p':
-            printf("\033[2J\033[H");
-            printf("Under constrution... comeback later.\nMenu options[p - play, h - help, q - quit]\n> ");
+            err = play_game(words);
+            if (err != 0) {
+                return 1;
+            }
             break;
 
         case 'h':
@@ -55,7 +114,6 @@ int game(StringList words) {
             printf("Unknown command\nMenu options[p - play, h - help, q - quit]\n> ");
             break;
         }
-
     }
     
     return 0;

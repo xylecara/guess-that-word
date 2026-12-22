@@ -1,7 +1,5 @@
 award
 grand
 print
-loops
-noble
-swing
 jammy
+noble
