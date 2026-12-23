@@ -25,10 +25,28 @@ static void new_line_trimmer(char *untrimmed, char *trimmed) {
     }
 }
 
+static void compare(char *correct_answer, char *player_answer, char *discovered) {
+    for (int i = 0; i < strlen(correct_answer); i++) {
+        if (strlen(player_answer) < i){
+            break;
+        }
+
+        if (discovered[i] == '-') {
+            continue;
+        }
+
+        if (player_answer[i] == correct_answer[i]) {
+            discovered[i] = correct_answer[i];
+        } else {
+            discovered[i] = '-';
+        }
+    }
+}
+
 int play_game(StringList words) {
     int word_idx, playing = 1, round_active = 1;
     int attempts = 0;
-    char *untrimmed_answer, trimmed_answer[1025], player_answer[1025];
+    char *untrimmed_answer, trimmed_answer[1025], player_answer[1025], discovered_letters[1025];
 
     while (playing) {
         word_idx = rand() % words.count + 1;
@@ -55,7 +73,9 @@ int play_game(StringList words) {
             }
 
             printf("\033[2J\033[H");
-            printf("Incorrect try again\n> ");
+            compare(trimmed_answer, player_answer, discovered_letters);
+            printf("\n%s\n", discovered_letters);
+            printf("%s is incorrect try again\033[H> ", player_answer);
             attempts++;
         }
 
