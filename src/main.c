@@ -1,6 +1,9 @@
 #include "utils.h"
+#include <stdlib.h>
+#include <time.h>
 
 int main() {
+    srand((unsigned int)time(NULL)); // Used so tha random doesnt give me the same 5 words everytime.
     StringList words = {0};
     char word[1024];
 
