@@ -31,27 +31,33 @@ static void compare(char *correct_answer, char *player_answer, char *discovered)
             break;
         }
 
-        if (discovered[i] == '-') {
+        if (discovered[i] != '-') {
             continue;
         }
 
         if (player_answer[i] == correct_answer[i]) {
             discovered[i] = correct_answer[i];
-        } else {
-            discovered[i] = '-';
         }
     }
 }
 
 int play_game(StringList words) {
-    int word_idx, playing = 1, round_active = 1;
-    int attempts = 0;
+    int playing = 1, round_active = 1, first_discovered = 1; // Integers used for boolean like features
+    int  word_idx, attempts = 0;
     char *untrimmed_answer, trimmed_answer[1025], player_answer[1025], discovered_letters[1025];
 
     while (playing) {
         word_idx = rand() % words.count + 1;
         untrimmed_answer = words.items[word_idx];
         new_line_trimmer(untrimmed_answer, trimmed_answer);
+
+        if (first_discovered) {
+            for (int i = 0; i < strlen(trimmed_answer); i++) {
+                discovered_letters[i] = '-';
+            }
+
+            first_discovered = 0;
+        }
 
         printf("\033[2J\033[H");
         printf("Guess That Word!\n> ");
